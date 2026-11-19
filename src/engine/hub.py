@@ -9,7 +9,7 @@ def load(fn, pages=None):
         n,t,s,sc,u=c[:5]; pg=c[5] if len(c)>5 else pages[n]
         rows.append((n,t,s,sc,u,pg))
     return rows
-UNITS=[("Unit 1","u1",load("links.tsv",p1)),("Unit 2","u2",load("links2.tsv")),("Unit 3","u3",load("links3.tsv")),("Unit 4","u4",load("links4.tsv")),("Unit 5 · Review","u5",load("links5.tsv")),("Unit 6","u6",load("links6.tsv"))]
+UNITS=[("Unit 1","u1",load("links.tsv",p1)),("Unit 2","u2",load("links2.tsv")),("Unit 3","u3",load("links3.tsv")),("Unit 4","u4",load("links4.tsv")),("Unit 5 · Review","u5",load("links5.tsv")),("Unit 6","u6",load("links6.tsv")),("Unit 7","u7",load("links7.tsv"))]
 def items(rows,sc):
     return ''.join(f'''
       <li><a class="row" href="{html.escape(u)}">
