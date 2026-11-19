@@ -1,0 +1,115 @@
+// TITLE: Choice, Option or Selection?
+// EYEBROW: Use of English B2 · Unit 8 · Words Easily Confused A–D
+// SUB: Nineteen words: choose, pick, gather, collect; choice, collection, selection, election, variety, option; consult, advise, suggest, propose, recommend; tip, clue, advice, information. Flashcards and six drills.
+// BOARD: Your words
+const META = { ls: "uoe-b2-u8-confAD" };
+const P = [
+  { id: "choose", phrase: "choose", ru: "выбирать", en: "decide which one you want" },
+  { id: "pick", phrase: "pick", ru: "собирать (фрукты); выбирать", en: "take fruit from a tree; choose people for a team" },
+  { id: "gather", phrase: "gather", ru: "собираться (о людях); собирать", en: "come together in a group" },
+  { id: "collect", phrase: "collect", ru: "коллекционировать; забирать", en: "bring together things as a hobby" },
+  { id: "choice", phrase: "choice", ru: "выбор", en: "the act of choosing; the thing chosen" },
+  { id: "collection", phrase: "collection", ru: "коллекция", en: "a group of things collected" },
+  { id: "selection", phrase: "selection", ru: "отбор; ассортимент", en: "the choosing of someone or something" },
+  { id: "election", phrase: "election", ru: "выборы", en: "when people vote for a government" },
+  { id: "variety", phrase: "variety", ru: "разнообразие", en: "many different kinds" },
+  { id: "option", phrase: "option", ru: "вариант, возможность", en: "something you can choose" },
+  { id: "consult", phrase: "consult", ru: "консультироваться (с врачом)", en: "go to an expert for advice" },
+  { id: "advise", phrase: "advise", ru: "советовать", en: "tell someone what you think they should do" },
+  { id: "suggest", phrase: "suggest", ru: "предлагать (идею)", en: "give an idea for others to think about" },
+  { id: "propose", phrase: "propose", ru: "предлагать (официально); сделать предложение", en: "suggest a plan formally; ask to marry" },
+  { id: "recommend", phrase: "recommend", ru: "рекомендовать", en: "say that something is good" },
+  { id: "tip", phrase: "tip", ru: "совет, подсказка; чаевые", en: "a small helpful piece of advice" },
+  { id: "clue", phrase: "clue", ru: "улика, подсказка", en: "a sign that helps solve a mystery" },
+  { id: "advice", phrase: "advice (uncountable)", ru: "совет", en: "an opinion about what someone should do" },
+  { id: "information", phrase: "information (uncountable)", ru: "информация", en: "facts about something" }
+];
+const DRILLS = [
+  { type: "gaps", title: "Choose the word", short: "Choose", instr: "Tap the word that fits.",
+    items: [
+      { id: "choose", t: "We can {{*choose|pick|gather}} between a blue or a black car." },
+      { id: "pick", t: "Every spring the peaches are {{*picked|chosen|collected}} from the trees." },
+      { id: "pick", t: "The two captains had to {{*pick|gather|collect}} the players for their team." },
+      { id: "gather", t: "Many people {{*gathered|collected|picked}} round the injured man." },
+      { id: "collect", t: "I have been {{*collecting|gathering|choosing}} coins for five years." },
+      { id: "choice", t: "I don't have a {{*choice|selection|collection}}, as you didn't give me any options." },
+      { id: "choice", t: "Aspirin is the number one {{*choice|election|option of}} for fever." },
+      { id: "collection", t: "My stamp {{*collection|selection|choice}} has two thousand stamps." },
+      { id: "selection", t: "John's {{*selection|election|collection}} as captain surprised us." },
+      { id: "election", t: "Every four years there is a general {{*election|selection|choice}}." },
+      { id: "variety", t: "The shop has ice cream in a {{*variety|choice|selection of}} of flavours." },
+      { id: "option", t: "You didn't give me any {{*options|elections|collections}}." },
+      { id: "consult", t: "If the pain continues, you must {{*consult|advise|suggest}} a doctor." },
+      { id: "advise", t: "The doctor {{*advised|suggested|proposed}} me to take a few days off." },
+      { id: "suggest", t: "I {{*suggest|advise|recommend to}} we go to Malta." },
+      { id: "propose", t: "The government {{*proposed|consulted|advised}} making changes to the health system." },
+      { id: "recommend", t: "Would you {{*recommend|consult|propose}} this restaurant?" },
+      { id: "tip", t: "Our teacher gave us some useful {{*tips|clues|informations}} on how to prepare for exams." },
+      { id: "clue", t: "The police are still looking for {{*clues|tips|advices}} to catch the criminal." },
+      { id: "advice", t: "Take my {{*advice|advices|tip}} and see your bank manager." },
+      { id: "information", t: "I need {{*information|informations|an information}} about polar bears for my project." }
+    ],
+    note: "advice and information are uncountable: some advice, a piece of information (NOT an advice). suggest + -ing / that: I suggest going / I suggest we go (NOT suggest me to)." },
+  { type: "meaning", title: "What does it mean?", short: "Meaning", instr: "Read the definition and tap the word." },
+  { type: "gaps", title: "Write the word", short: "Write it", instr: "Write the missing word in the right form.",
+    bank: ["choose", "pick", "gather", "collect", "choice", "collection", "election", "variety", "consult", "advise", "suggest", "recommend", "tip", "clue", "advice", "information"],
+    items: [
+      { id: "choose", t: "It's hard to [[choose]] a present for my dad." },
+      { id: "pick", t: "We went to the forest to [[pick]] mushrooms." },
+      { id: "gather", t: "A crowd [[gathered]] outside the theatre." },
+      { id: "collect", t: "She [[collects]] old postcards." },
+      { id: "choice", t: "You made the right [[choice]]." },
+      { id: "collection", t: "The museum has a huge [[collection]] of paintings." },
+      { id: "election", t: "Who won the [[election]]?" },
+      { id: "variety", t: "There's a wide [[variety]] of food at the market." },
+      { id: "consult", t: "You should [[consult]] a lawyer." },
+      { id: "advise", t: "I [[advise]] you to save some money." },
+      { id: "suggest", t: "She [[suggested]] going for a walk." },
+      { id: "recommend", t: "Can you [[recommend]] a good book?" },
+      { id: "tip", t: "Here's a [[tip]]: learn ten words a day." },
+      { id: "clue", t: "I have no [[clue]] what you mean." },
+      { id: "advice", t: "Can you give me some [[advice]]?" },
+      { id: "information", t: "For more [[information]], visit our website." }
+    ] },
+  { type: "tf", title: "Right or wrong?", short: "Right or wrong", instr: "Is the word correct?",
+    items: [
+      { id: "advice", t: "Can you give me an advice?", ok: false, fix: "Can you give me some advice / a piece of advice?" },
+      { id: "information", t: "Thank you for the information.", ok: true },
+      { id: "suggest", t: "He suggested me to go home.", ok: false, fix: "He suggested that I go home. / He advised me to go home." },
+      { id: "pick", t: "We picked apples in the garden.", ok: true },
+      { id: "collect", t: "My brother gathers stamps as a hobby.", ok: false, fix: "My brother collects stamps." },
+      { id: "election", t: "The selection is next Sunday – who will you vote for?", ok: false, fix: "The election is next Sunday." },
+      { id: "consult", t: "You should consult a doctor.", ok: true },
+      { id: "recommend", t: "I recommend this hotel.", ok: true },
+      { id: "variety", t: "There's a great variety of fruit here.", ok: true },
+      { id: "clue", t: "The detective found an important clue.", ok: true },
+      { id: "option", t: "We have two options.", ok: true },
+      { id: "propose", t: "He proposed to her on the beach.", ok: true }
+    ] },
+  { type: "translate", title: "Say it in English", short: "Translate", instr: "Say it aloud, then type it. The check looks for the right word.",
+    items: [
+      { id: "advice", ru: "Дай мне совет.", en: "Give me some advice.", key: "advice" },
+      { id: "information", ru: "Мне нужна информация.", en: "I need some information.", key: "information" },
+      { id: "suggest", ru: "Я предлагаю пойти в кино.", en: "I suggest going to the cinema.", key: "suggest" },
+      { id: "recommend", ru: "Ты можешь порекомендовать врача?", en: "Can you recommend a doctor?", key: "recommend" },
+      { id: "choice", ru: "У меня нет выбора.", en: "I have no choice.", key: "no choice" },
+      { id: "collect", ru: "Он коллекционирует монеты.", en: "He collects coins.", key: "collects" },
+      { id: "election", ru: "Выборы в марте.", en: "The election is in March.", key: "election" },
+      { id: "consult", ru: "Посоветуйся с врачом.", en: "Consult a doctor.", key: "consult|see a doctor" },
+      { id: "clue", ru: "Понятия не имею.", en: "I haven't got a clue.", key: "clue|no idea" },
+      { id: "pick", ru: "Мы собирали ягоды.", en: "We picked berries.", key: "picked|gathered|collected" },
+      { id: "variety", ru: "Большое разнообразие блюд.", en: "A wide variety of dishes.", key: "variety" },
+      { id: "tip", ru: "Вот полезный совет.", en: "Here's a useful tip.", key: "tip|piece of advice" }
+    ] }
+  ,{ type: "gaps", title: "One more round", short: "One more", instr: "Tap or write the right word.",
+    items: [
+      { id: "choose", t: "It's hard to {{*choose|gather|collect}} a present for him." },
+      { id: "gather", t: "Fans {{*gathered|chose|collected}} outside the stadium." },
+      { id: "collection", t: "He has a huge {{*collection|selection|election}} of stamps." },
+      { id: "selection", t: "The {{*selection|collection|election}} of the team will take a week." },
+      { id: "selection", t: "The shop has a good {{*selection|election|option}} of cheeses." },
+      { id: "option", t: "We have no {{*option|election|collection}} but to wait." },
+      { id: "advise", t: "My doctor {{*advised|suggested|proposed}} me to rest." },
+      { id: "propose", t: "He {{*proposed|advised|consulted}} to her on the beach." }
+    ] }
+];
