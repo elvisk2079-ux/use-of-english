@@ -2,7 +2,7 @@ import re
 import os,shutil,glob
 site='site'; shutil.rmtree(site,ignore_errors=True); os.makedirs(site)
 m={}
-for u,f in [(1,'links.tsv'),(2,'links2.tsv'),(3,'links3.tsv'),(4,'links4.tsv'),(5,'links5.tsv'),(6,'links6.tsv'),(7,'links7.tsv'),(8,'links8.tsv')]:
+for u,f in [(1,'links.tsv'),(2,'links2.tsv'),(3,'links3.tsv'),(4,'links4.tsv'),(5,'links5.tsv'),(6,'links6.tsv'),(7,'links7.tsv'),(8,'links8.tsv'),(9,'links9.tsv')]:
     for line in open(f):
         c=line.rstrip('\n').split('\t')
         url=[x for x in c if x.startswith('https://') or re.fullmatch(r'u\d-\d\d\.html',x)]
