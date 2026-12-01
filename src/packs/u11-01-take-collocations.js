@@ -1,0 +1,103 @@
+// TITLE: Take a Seat, Take Turns
+// EYEBROW: Use of English B2 · Unit 11 · Collocations A (take)
+// SUB: Sixteen collocations with take: take a photo, take action, take the blame, take a seat, take a look, take sb for granted, take care of, take turns, take into consideration, take a test, take measures, take sb by surprise, take place, take your chance, take orders / advice, take a break. Five drills.
+// BOARD: Your phrases
+const META = { ls: "uoe-b2-u11-take" };
+const P = [
+  {"id": "photo", "phrase": "take a photograph / picture", "ru": "сфотографировать"},
+  {"id": "action", "phrase": "take action (on sth)", "ru": "принять меры, действовать"},
+  {"id": "blame", "phrase": "take the blame (for)", "ru": "взять вину на себя"},
+  {"id": "seat", "phrase": "take / have a seat", "ru": "присаживаться"},
+  {"id": "look", "phrase": "take / have a look (at)", "ru": "взглянуть"},
+  {"id": "granted", "phrase": "take sb / sth for granted", "ru": "принимать как должное"},
+  {"id": "care", "phrase": "take care of", "ru": "заботиться о"},
+  {"id": "turns", "phrase": "take turns", "ru": "делать по очереди"},
+  {"id": "consider", "phrase": "take sth into consideration / account", "ru": "принимать во внимание"},
+  {"id": "test", "phrase": "take a test / an exam", "ru": "сдавать экзамен"},
+  {"id": "measures", "phrase": "take measures", "ru": "принимать меры"},
+  {"id": "surprise", "phrase": "take sb by surprise", "ru": "застать врасплох"},
+  {"id": "place", "phrase": "take place", "ru": "состояться, происходить"},
+  {"id": "chance", "phrase": "take your chance(s)", "ru": "рискнуть, воспользоваться шансом"},
+  {"id": "advice", "phrase": "take / follow sb's advice / orders", "ru": "следовать совету / приказу"},
+  {"id": "break", "phrase": "take / have a break / rest", "ru": "сделать перерыв, отдохнуть"}
+];
+const DRILLS = [
+  { type: "gaps", title: "Take or something else?", short: "Choose", instr: "Tap the verb that fits.",
+    items: [
+      { id: "photo", t: "Can you {{*take|make|do}} a photo of us?" },
+      { id: "action", t: "The council must {{*take|have|make}} action on the traffic problem." },
+      { id: "blame", t: "Why should I {{*take|have|follow}} the blame for your mistake?" },
+      { id: "seat", t: "Please {{*take|make|follow}} a seat. The doctor will see you soon." },
+      { id: "look", t: "Can I {{*have|make|do}} a look at your notes?" },
+      { id: "granted", t: "Don't {{*take|have|make}} your parents for granted." },
+      { id: "care", t: "Who will {{*take|have|make}} care of the cat while we're away?" },
+      { id: "turns", t: "The children {{*took|had|made}} turns on the swing." },
+      { id: "consider", t: "You must {{*take|have|make}} the weather into account." },
+      { id: "test", t: "I'm {{*taking|making|doing a}} my driving test tomorrow." },
+      { id: "measures", t: "The government {{*took|had|did}} measures to stop the virus." },
+      { id: "surprise", t: "The news {{*took|had|made}} us by surprise." },
+      { id: "place", t: "The concert will {{*take|have|make}} place in the park." },
+      { id: "chance", t: "I'll {{*take|have|follow}} my chance and apply for the job." },
+      { id: "advice", t: "You should {{*take|have|make}} your doctor's advice." },
+      { id: "break", t: "Let's {{*take|make|do}} a break for ten minutes." }
+    ] },
+  { type: "gaps", title: "Write the missing word", short: "Write it", instr: "Write the missing word or words.",
+    items: [
+      { id: "photo", t: "We [[took]] hundreds of pictures in Rome." },
+      { id: "action", t: "We need to [[take]] action now." },
+      { id: "blame", t: "He [[took]] the blame for the broken window." },
+      { id: "seat", t: "Come in and [[take/have]] a seat." },
+      { id: "look", t: "Let me [[take/have]] a look at your essay." },
+      { id: "granted", t: "We often take clean water for [[granted]]." },
+      { id: "care", t: "Nurses [[take]] care of patients." },
+      { id: "turns", t: "We take [[turns]] doing the dishes." },
+      { id: "consider", t: "We'll take your age into [[consideration/account]]." },
+      { id: "test", t: "When are you [[taking]] your English exam?" },
+      { id: "measures", t: "Strict measures were [[taken]]." },
+      { id: "surprise", t: "The storm took everyone by [[surprise]]." },
+      { id: "place", t: "The wedding [[took]] place in June." },
+      { id: "chance", t: "She decided to take her [[chance/chances]]." },
+      { id: "advice", t: "Soldiers have to [[follow/take]] orders." },
+      { id: "break", t: "You look tired. [[Take/Have]] a rest." }
+    ] },
+  { type: "tf", title: "Right or wrong?", short: "Right or wrong", instr: "Is the sentence correct?",
+    items: [
+      {"id": "photo", "t": "Let's make a picture of the sunset.", "ok": false, "fix": "Let's take a picture of the sunset."},
+      {"id": "action", "t": "The school took action on bullying.", "ok": true},
+      {"id": "blame", "t": "She had the blame for the accident, although it wasn't her fault.", "ok": false, "fix": "She took the blame for the accident…"},
+      {"id": "seat", "t": "Please make a seat.", "ok": false, "fix": "Please take / have a seat."},
+      {"id": "look", "t": "Have a look at this photo!", "ok": true},
+      {"id": "granted", "t": "He takes his wife for granted.", "ok": true},
+      {"id": "care", "t": "Can you have care of my plants?", "ok": false, "fix": "Can you take care of my plants?"},
+      {"id": "turns", "t": "Let's make turns driving.", "ok": false, "fix": "Let's take turns driving."},
+      {"id": "consider", "t": "Take into consideration the cost.", "ok": false, "fix": "Take the cost into consideration."},
+      {"id": "test", "t": "I will make a test on Friday.", "ok": false, "fix": "I will take a test on Friday."},
+      {"id": "measures", "t": "They made measures to reduce noise.", "ok": false, "fix": "They took measures to reduce noise."},
+      {"id": "surprise", "t": "Her question took me by surprise.", "ok": true},
+      {"id": "place", "t": "The meeting will be taken place on Monday.", "ok": false, "fix": "The meeting will take place on Monday."},
+      {"id": "chance", "t": "I'll take my chances.", "ok": true},
+      {"id": "advice", "t": "I followed her advice and it worked.", "ok": true},
+      {"id": "break", "t": "Let's make a break.", "ok": false, "fix": "Let's take / have a break."}
+    ] },
+  { type: "translate", title: "Say it in English", short: "Translate", instr: "Say it aloud, then type it. The check looks for the key words.",
+    items: [
+      {"id": "photo", "ru": "Сфотографируй меня!", "en": "Take a photo of me!", "key": "take"},
+      {"id": "action", "ru": "Нам нужно действовать.", "en": "We need to take action.", "key": "take action"},
+      {"id": "blame", "ru": "Он взял вину на себя.", "en": "He took the blame.", "key": "took the blame"},
+      {"id": "seat", "ru": "Садитесь, пожалуйста.", "en": "Please take a seat.", "key": "(take|have) a seat"},
+      {"id": "look", "ru": "Взгляни на это.", "en": "Take a look at this.", "key": "(take|have) a look"},
+      {"id": "granted", "ru": "Не принимай это как должное.", "en": "Don't take it for granted.", "key": "for granted"},
+      {"id": "care", "ru": "Я позабочусь о детях.", "en": "I'll take care of the children.", "key": "take care of"},
+      {"id": "turns", "ru": "Давайте по очереди.", "en": "Let's take turns.", "key": "take turns"},
+      {"id": "consider", "ru": "Учти погоду.", "en": "Take the weather into account.", "key": "take .*into (account|consideration)"},
+      {"id": "test", "ru": "Завтра я сдаю тест.", "en": "I'm taking a test tomorrow.", "key": "taking"},
+      {"id": "measures", "ru": "Правительство приняло меры.", "en": "The government took measures.", "key": "took measures"},
+      {"id": "surprise", "ru": "Это застало меня врасплох.", "en": "It took me by surprise.", "key": "by surprise"},
+      {"id": "place", "ru": "Матч состоится в субботу.", "en": "The match will take place on Saturday.", "key": "take place"},
+      {"id": "chance", "ru": "Я рискну.", "en": "I'll take my chances.", "key": "take my chances?"},
+      {"id": "advice", "ru": "Последуй моему совету.", "en": "Take my advice.", "key": "(take|follow) my advice"},
+      {"id": "break", "ru": "Давай сделаем перерыв.", "en": "Let's take a break.", "key": "(take|have) a break"}
+    ] },
+  { type: "gaps", title: "Text: Our school trip", short: "Text", layout: "text", keepOrder: true, instr: "Read the text and write the missing word in each gap.",
+    items: [ { t: "Last month our class went to London. The trip [[took#place]] place in May. On the first day we [[took#photo]] hundreds of photos. Our teacher told us to [[take#care]] care of each other and to [[take/follow#advice]] her advice at all times. We [[took#turns]] turns carrying the heavy bag. When we got tired, we [[took/had#break]] a break in a café and [[took/had#seat]] a seat by the window. Our guide asked us to [[take/have#look]] a look at the map. Then something [[took#surprise]] us by surprise: the museum was closed! Our teacher [[took#blame]] the blame, but nobody was angry. Next time we will [[take#consider]] opening times into consideration. The school says it will [[take#action]] action and [[take#measures]] measures to plan better. We don't [[take#granted]] trips like this for granted. Next week we [[take#test]] a test on London's history, but I'll [[take#chance]] my chance!" } ] }
+];
