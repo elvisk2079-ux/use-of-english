@@ -9,7 +9,7 @@ def load(fn, pages=None):
         n,t,s,sc,u=c[:5]; pg=c[5] if len(c)>5 else pages[n]
         rows.append((n,t,s,sc,u,pg))
     return rows
-UNITS=[("Unit 1","u1",load("links.tsv",p1)),("Unit 2","u2",load("links2.tsv")),("Unit 3","u3",load("links3.tsv")),("Unit 4","u4",load("links4.tsv")),("Unit 5 · Review","u5",load("links5.tsv")),("Unit 6","u6",load("links6.tsv")),("Unit 7","u7",load("links7.tsv")),("Unit 8","u8",load("links8.tsv")),("Unit 9","u9",load("links9.tsv")),("Unit 10 · Review","u10",load("links10.tsv")),("Unit 11","u11",load("links11.tsv")),("Unit 12","u12",load("links12.tsv")),("Unit 13","u13",load("links13.tsv")),("Unit 14","u14",load("links14.tsv")),("Unit 15 · Review","u15",load("links15.tsv"))]
+UNITS=[("Unit 1","u1",load("links.tsv",p1)),("Unit 2","u2",load("links2.tsv")),("Unit 3","u3",load("links3.tsv")),("Unit 4","u4",load("links4.tsv")),("Unit 5 · Review","u5",load("links5.tsv")),("Unit 6","u6",load("links6.tsv")),("Unit 7","u7",load("links7.tsv")),("Unit 8","u8",load("links8.tsv")),("Unit 9","u9",load("links9.tsv")),("Unit 10 · Review","u10",load("links10.tsv")),("Unit 11","u11",load("links11.tsv")),("Unit 12","u12",load("links12.tsv")),("Unit 13","u13",load("links13.tsv")),("Unit 14","u14",load("links14.tsv")),("Unit 15 · Review","u15",load("links15.tsv")),("Practice Tests (FCE · ECCE)","u16",load("links16.tsv"))]
 def items(rows,sc):
     return ''.join(f'''
       <li><a class="row" href="{html.escape(u)}">
@@ -22,15 +22,17 @@ body=''
 nav=''
 for name,uid,rows in UNITS:
     nav+=f'<a href="#{uid}">{name} · {len(rows)}</a>'
+    secs=[]
+    for r in rows:
+        if r[3] not in secs: secs.append(r[3])
+    if secs==["Section 1"]: secs=["Section 1","Section 2"]
+    inner=''.join(f'''
+    <h3>{sc}</h3>
+    <ol class="toc">{items(rows,sc)}
+    </ol>''' for sc in secs)
     body+=f'''
   <section class="unit" id="{uid}">
-    <h2>{name}</h2>
-    <h3>Section 1</h3>
-    <ol class="toc">{items(rows,"Section 1")}
-    </ol>
-    <h3>Section 2</h3>
-    <ol class="toc">{items(rows,"Section 2")}
-    </ol>
+    <h2>{name}</h2>{inner}
   </section>'''
 total=sum(len(r) for _,_,r in UNITS)
 page=f'''<title>Use of English B2 Drills</title>
