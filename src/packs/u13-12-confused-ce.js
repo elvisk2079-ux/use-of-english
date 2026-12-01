@@ -1,0 +1,102 @@
+// TITLE: Persuade, Impress or Appeal?
+// EYEBROW: Use of English B2 · Unit 13 · Words Easily Confused C–E
+// SUB: Sixteen words: convince, persuade, urge, impress, attract, appeal (to); win, beat, gain, earn, defeat, fail; an appeal, application, attraction, interest. Five drills.
+// BOARD: Your words
+const META = { ls: "uoe-b2-u13-confce" };
+const P = [
+  {"id": "convince", "phrase": "convince sb that", "ru": "убедить (что это правда)", "en": "make sb believe sth is true"},
+  {"id": "persuade", "phrase": "persuade sb to do", "ru": "уговорить", "en": "make sb agree to do sth"},
+  {"id": "urge", "phrase": "urge sb to do", "ru": "настоятельно призывать", "en": "strongly advise"},
+  {"id": "impress", "phrase": "impress", "ru": "произвести впечатление", "en": "make sb admire you"},
+  {"id": "attract", "phrase": "attract (attention)", "ru": "привлекать", "en": "make sb come or notice"},
+  {"id": "appealv", "phrase": "appeal to sb", "ru": "нравиться, привлекать", "en": "be interesting to sb"},
+  {"id": "win", "phrase": "win (a game / prize)", "ru": "выиграть (что)", "en": "be first in a game or competition"},
+  {"id": "beat", "phrase": "beat (a person / team)", "ru": "обыграть (кого)", "en": "win against sb"},
+  {"id": "gain", "phrase": "gain (experience / weight)", "ru": "получить, приобрести", "en": "get sth gradually"},
+  {"id": "earn", "phrase": "earn (money)", "ru": "зарабатывать", "en": "get money by working"},
+  {"id": "defeat", "phrase": "defeat / be defeated", "ru": "разгромить, потерпеть поражение", "en": "win against an enemy"},
+  {"id": "fail", "phrase": "fail (to do / an exam)", "ru": "не суметь; провалить", "en": "not succeed"},
+  {"id": "appealn", "phrase": "an appeal (against)", "ru": "апелляция; обращение", "en": "a formal request to change a decision"},
+  {"id": "application", "phrase": "an application (form)", "ru": "заявление, анкета", "en": "a formal written request"},
+  {"id": "attraction", "phrase": "an attraction", "ru": "достопримечательность, аттракцион", "en": "a place people visit for fun"},
+  {"id": "interest", "phrase": "interest (in)", "ru": "интерес", "en": "wanting to know about sth"}
+];
+const DRILLS = [
+  { type: "meaning", title: "What does it mean?", short: "Meaning", instr: "Read the meaning and tap the word or phrase." },
+  { type: "gaps", title: "Choose the word", short: "Choose", instr: "Tap the word that fits.",
+    items: [
+      { id: "convince", t: "The company tried to {{*convince|urge|impress}} the public that the river was clean." },
+      { id: "persuade", t: "After a long talk, I {{*persuaded|impressed|attracted}} Anne to come with me." },
+      { id: "urge", t: "The teacher {{*urged|appealed|attracted}} us to study harder." },
+      { id: "impress", t: "Bob tries to {{*impress|convince|appeal}} people with expensive gifts." },
+      { id: "attract", t: "Children sometimes cry just to {{*attract|appeal|impress}} attention." },
+      { id: "appealv", t: "Parties don't {{*appeal|attract|impress}} to her." },
+      { id: "win", t: "France {{*won|beat|defeated}} the World Cup in 1998." },
+      { id: "beat", t: "We have to {{*beat|win|gain}} all our opponents." },
+      { id: "gain", t: "After you've {{*gained|earned|won}} experience, you'll get promoted." },
+      { id: "earn", t: "I don't {{*earn|gain|win}} enough money." },
+      { id: "defeat", t: "Napoleon was {{*defeated|failed|beaten up}} at Waterloo." },
+      { id: "fail", t: "If we lose, we'll {{*fail|defeat|beat}} to reach the final." },
+      { id: "appealn", t: "I made an {{*appeal|application|attraction}} against the parking fine." },
+      { id: "application", t: "Please complete this {{*application|appeal|interest}} form." },
+      { id: "attraction", t: "Disneyland is a famous {{*attraction|appeal|interest}}." },
+      { id: "interest", t: "Larry shows no {{*interest|attraction|appeal}} in his studies." }
+    ] },
+  { type: "gaps", title: "Write the word", short: "Write it", instr: "Write the correct form of a word from the cards.",
+    items: [
+      { id: "convince", t: "I'm [[convinced]] he's lying." },
+      { id: "persuade", t: "Can you [[persuade]] Dad to lend us the car?" },
+      { id: "urge", t: "Doctors [[urge]] people to stop smoking." },
+      { id: "impress", t: "Her English really [[impressed]] me." },
+      { id: "attract", t: "Bright lights [[attract]] insects." },
+      { id: "appealv", t: "Does this idea [[appeal]] to you?" },
+      { id: "win", t: "Who [[won]] the match?" },
+      { id: "beat", t: "Our team [[beat]] them 2–0." },
+      { id: "gain", t: "He [[gained]] five kilos on holiday." },
+      { id: "earn", t: "She [[earns]] a good salary." },
+      { id: "defeat", t: "The army [[defeated]] the invaders." },
+      { id: "fail", t: "I [[failed]] my driving test." },
+      { id: "appealn", t: "The charity launched an [[appeal]] for help." },
+      { id: "application", t: "I sent my [[application]] for the job." },
+      { id: "attraction", t: "The castle is the main tourist [[attraction]]." },
+      { id: "interest", t: "She has a great [[interest]] in art." }
+    ] },
+  { type: "tf", title: "Right or wrong?", short: "Right or wrong", instr: "Is the word used correctly?",
+    items: [
+      {"id": "convince", "t": "She convinced me that it was true.", "ok": true},
+      {"id": "persuade", "t": "I persuaded him to stay.", "ok": true},
+      {"id": "urge", "t": "The police urged drivers to slow down.", "ok": true},
+      {"id": "impress", "t": "I was impressed by his speech.", "ok": true},
+      {"id": "attract", "t": "The museum attracts many tourists.", "ok": true},
+      {"id": "appealv", "t": "Horror films don't appeal me.", "ok": false, "fix": "Horror films don't appeal to me."},
+      {"id": "win", "t": "We won the other team.", "ok": false, "fix": "We beat the other team."},
+      {"id": "beat", "t": "We beat the champions!", "ok": true},
+      {"id": "gain", "t": "She gained a lot of confidence.", "ok": true},
+      {"id": "earn", "t": "He wins a lot of money as a doctor.", "ok": false, "fix": "He earns a lot of money as a doctor."},
+      {"id": "defeat", "t": "The team was defeated 3–0.", "ok": true},
+      {"id": "fail", "t": "He failed the exam.", "ok": true},
+      {"id": "appealn", "t": "She made an appeal against the decision.", "ok": true},
+      {"id": "application", "t": "Fill in the application form.", "ok": true},
+      {"id": "attraction", "t": "The zoo is a big attraction.", "ok": true},
+      {"id": "interest", "t": "He has no interest for sport.", "ok": false, "fix": "He has no interest in sport."}
+    ] },
+  { type: "translate", title: "Say it in English", short: "Translate", instr: "Say it aloud, then type it. The check looks for the key words.",
+    items: [
+      {"id": "convince", "ru": "Он убедил меня, что прав.", "en": "He convinced me that he was right.", "key": "convinced"},
+      {"id": "persuade", "ru": "Я уговорил её прийти.", "en": "I persuaded her to come.", "key": "persuaded"},
+      {"id": "urge", "ru": "Он призвал нас быть осторожными.", "en": "He urged us to be careful.", "key": "urged"},
+      {"id": "impress", "ru": "Она хотела произвести впечатление.", "en": "She wanted to impress them.", "key": "impress"},
+      {"id": "attract", "ru": "Это привлекает туристов.", "en": "It attracts tourists.", "key": "attracts"},
+      {"id": "appealv", "ru": "Мне это не нравится.", "en": "It doesn't appeal to me.", "key": "appeal to"},
+      {"id": "win", "ru": "Мы выиграли кубок.", "en": "We won the cup.", "key": "won"},
+      {"id": "beat", "ru": "Мы обыграли их.", "en": "We beat them.", "key": "beat"},
+      {"id": "gain", "ru": "Я приобрёл опыт.", "en": "I gained experience.", "key": "gained"},
+      {"id": "earn", "ru": "Сколько ты зарабатываешь?", "en": "How much do you earn?", "key": "earn"},
+      {"id": "defeat", "ru": "Их разгромили.", "en": "They were defeated.", "key": "defeated"},
+      {"id": "fail", "ru": "Я провалил тест.", "en": "I failed the test.", "key": "failed"},
+      {"id": "appealn", "ru": "Он подал апелляцию.", "en": "He made an appeal.", "key": "appeal"},
+      {"id": "application", "ru": "Я подал заявление.", "en": "I sent an application.", "key": "application"},
+      {"id": "attraction", "ru": "Это главная достопримечательность.", "en": "It's the main attraction.", "key": "attraction"},
+      {"id": "interest", "ru": "У него нет интереса к музыке.", "en": "He has no interest in music.", "key": "interest"}
+    ] }
+];
