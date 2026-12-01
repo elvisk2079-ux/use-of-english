@@ -1,0 +1,103 @@
+// TITLE: In Need Of, At the Age Of
+// EYEBROW: Use of English B2 · Unit 14 · Prepositional Phrases A
+// SUB: Sixteen phrases: at the expense of, in contact with, in relation to, in the mood for, in addition to, in the middle of, on the point of, in support of, in the centre of, in connection with, in touch with, with respect to, in need of, at the age of, with regard to, in answer to. Five drills, ending with a new text.
+// BOARD: Your phrases
+const META = { ls: "uoe-b2-u14-prepa" };
+const P = [
+  {"id": "expense", "phrase": "at the expense of", "ru": "за счёт"},
+  {"id": "contact", "phrase": "in contact with", "ru": "в контакте с"},
+  {"id": "relation", "phrase": "in relation to", "ru": "в отношении, по поводу"},
+  {"id": "mood", "phrase": "in the mood for", "ru": "в настроении для"},
+  {"id": "addition", "phrase": "in addition to", "ru": "в дополнение к"},
+  {"id": "middle", "phrase": "in the middle of", "ru": "посреди"},
+  {"id": "point", "phrase": "on the point of", "ru": "вот-вот, на грани"},
+  {"id": "support", "phrase": "in support of", "ru": "в поддержку"},
+  {"id": "centre", "phrase": "in the centre of", "ru": "в центре"},
+  {"id": "connection", "phrase": "in connection with", "ru": "в связи с"},
+  {"id": "touch", "phrase": "in touch with", "ru": "на связи с"},
+  {"id": "respect", "phrase": "with respect to", "ru": "что касается"},
+  {"id": "need", "phrase": "in need of", "ru": "нуждающийся в"},
+  {"id": "age", "phrase": "at the age of", "ru": "в возрасте"},
+  {"id": "regard", "phrase": "with regard to", "ru": "относительно"},
+  {"id": "answer", "phrase": "in answer to", "ru": "в ответ на"}
+];
+const DRILLS = [
+  { type: "gaps", title: "Choose the preposition", short: "Choose", instr: "Tap the right preposition.",
+    items: [
+      { id: "expense", t: "He bought a car {{*at|on|for}} the expense of his parents." },
+      { id: "contact", t: "Are you still {{*in|on|at}} contact with your old friends?" },
+      { id: "relation", t: "I have a question {{*in|on|with}} relation to the homework." },
+      { id: "mood", t: "I'm not {{*in|on|at}} the mood for a party tonight." },
+      { id: "addition", t: "{{*In|On|With}} addition to English, she speaks Arabic." },
+      { id: "middle", t: "The phone rang {{*in|at|on}} the middle of the night." },
+      { id: "point", t: "I was {{*on|at|in}} the point of leaving when she called." },
+      { id: "support", t: "Thousands marched {{*in|on|for}} support of the teachers." },
+      { id: "centre", t: "Our hotel is {{*in|on|at}} the centre of town." },
+      { id: "connection", t: "Police want to speak to him {{*in|on|with}} connection with the robbery." },
+      { id: "touch", t: "Please keep {{*in|on|at}} touch with me." },
+      { id: "respect", t: "{{*With|In|On}} respect to your question, here is the answer." },
+      { id: "need", t: "The old house is {{*in|on|at}} need of repair." },
+      { id: "age", t: "Mozart wrote music {{*at|in|on}} the age of five." },
+      { id: "regard", t: "{{*With|In|On}} regard to your letter, we are sorry for the delay." },
+      { id: "answer", t: "{{*In|On|At}} answer to your question, yes, we're open." }
+    ] },
+  { type: "gaps", title: "Write the missing word", short: "Write it", instr: "Write the missing word or words.",
+    items: [
+      { id: "expense", t: "They travelled [[at]] the company's expense." },
+      { id: "contact", t: "I keep [[in]] contact with my teacher." },
+      { id: "relation", t: "Prices are high [[in]] relation to salaries." },
+      { id: "mood", t: "Are you in the mood [[for]] pizza?" },
+      { id: "addition", t: "In addition [[to]] the salary, you get a car." },
+      { id: "middle", t: "There's a fountain in the middle [[of]] the square." },
+      { id: "point", t: "She was on the point [[of]] tears." },
+      { id: "support", t: "He spoke in support [[of]] the plan." },
+      { id: "centre", t: "The statue stands in the centre [[of]] the park." },
+      { id: "connection", t: "I'm calling in connection [[with]] your job ad." },
+      { id: "touch", t: "We stayed in touch [[with]] our hosts." },
+      { id: "respect", t: "With respect [[to]] the price, we can offer a discount." },
+      { id: "need", t: "Many families are in need [[of]] help." },
+      { id: "age", t: "She left school at the age [[of]] sixteen." },
+      { id: "regard", t: "With regard [[to]] your order, it will arrive soon." },
+      { id: "answer", t: "I'm writing in answer [[to]] your advertisement." }
+    ] },
+  { type: "tf", title: "Right or wrong?", short: "Right or wrong", instr: "Is the sentence correct?",
+    items: [
+      {"id": "expense", "t": "We ate at the expense of the hotel.", "ok": true},
+      {"id": "contact", "t": "Stay in contact with us.", "ok": true},
+      {"id": "relation", "t": "This is in relation to your letter.", "ok": true},
+      {"id": "mood", "t": "I'm not in the mood to dancing.", "ok": false, "fix": "I'm not in the mood for dancing."},
+      {"id": "addition", "t": "In addition of this, there's a pool.", "ok": false, "fix": "In addition to this, there's a pool."},
+      {"id": "middle", "t": "He woke up in the middle of the night.", "ok": true},
+      {"id": "point", "t": "He was in the point of giving up.", "ok": false, "fix": "He was on the point of giving up."},
+      {"id": "support", "t": "Are you in support of the idea?", "ok": true},
+      {"id": "centre", "t": "They live at the centre of Moscow.", "ok": false, "fix": "They live in the centre of Moscow."},
+      {"id": "connection", "t": "He was arrested in connection with the fire.", "ok": true},
+      {"id": "touch", "t": "Let's stay in touch.", "ok": true},
+      {"id": "respect", "t": "With respect of your request…", "ok": false, "fix": "With respect to your request…"},
+      {"id": "need", "t": "This plant is in need of water.", "ok": true},
+      {"id": "age", "t": "He started school in the age of six.", "ok": false, "fix": "He started school at the age of six."},
+      {"id": "regard", "t": "With regard to the meeting, it's at 3.", "ok": true},
+      {"id": "answer", "t": "In answer of your letter…", "ok": false, "fix": "In answer to your letter…"}
+    ] },
+  { type: "translate", title: "Say it in English", short: "Translate", instr: "Say it aloud, then type it. The check looks for the key words.",
+    items: [
+      {"id": "expense", "ru": "Он живёт за счёт родителей.", "en": "He lives at the expense of his parents.", "key": "at the expense of"},
+      {"id": "contact", "ru": "Я поддерживаю с ним связь.", "en": "I'm in contact with him.", "key": "in contact with"},
+      {"id": "relation", "ru": "По поводу вашего письма…", "en": "In relation to your letter…", "key": "in relation to"},
+      {"id": "mood", "ru": "Я не в настроении для прогулки.", "en": "I'm not in the mood for a walk.", "key": "in the mood for"},
+      {"id": "addition", "ru": "Помимо зарплаты, есть бонусы.", "en": "In addition to the salary, there are bonuses.", "key": "in addition to"},
+      {"id": "middle", "ru": "Посреди урока…", "en": "In the middle of the lesson…", "key": "in the middle of"},
+      {"id": "point", "ru": "Я уже собирался уходить.", "en": "I was on the point of leaving.", "key": "on the point of"},
+      {"id": "support", "ru": "Мы в поддержку этого.", "en": "We're in support of it.", "key": "in support of"},
+      {"id": "centre", "ru": "Мы живём в центре города.", "en": "We live in the centre of the city.", "key": "in the centre of"},
+      {"id": "connection", "ru": "Я звоню в связи с вашим письмом.", "en": "I'm calling in connection with your letter.", "key": "in connection with"},
+      {"id": "touch", "ru": "Будь на связи.", "en": "Keep in touch.", "key": "in touch"},
+      {"id": "respect", "ru": "Что касается цены…", "en": "With respect to the price…", "key": "with respect to"},
+      {"id": "need", "ru": "Мы нуждаемся в помощи.", "en": "We're in need of help.", "key": "in need of"},
+      {"id": "age", "ru": "В возрасте десяти лет…", "en": "At the age of ten…", "key": "at the age of"},
+      {"id": "regard", "ru": "Относительно встречи…", "en": "With regard to the meeting…", "key": "with regard to"},
+      {"id": "answer", "ru": "В ответ на ваше письмо…", "en": "In answer to your letter…", "key": "in answer to"}
+    ] },
+  { type: "gaps", title: "Text: A letter to a hotel", short: "Text", layout: "text", keepOrder: true, instr: "Read the letter and write the missing preposition in each gap.",
+    items: [ { t: "Dear Sir, I am writing [[in#answer]] answer to your advertisement and [[in#connection]] connection with the room I booked. Your hotel is [[in#centre]] the centre of the old town, which is perfect. [[In#addition]] addition to a double room, we will be in need [[of#need]] a cot, as our son is only a year old – he will be just [[at#age]] the age of one. [[With#regard]] regard to meals, we would like breakfast. [[With#respect]] respect to the price, could you tell me if parking is included? We will arrive [[in#middle]] the middle of the afternoon. I was [[on#point]] the point of booking another hotel, but your reviews changed my mind. I'm not [[in#mood]] the mood for long trips, so I hope the airport bus is free – or perhaps [[at#expense]] the expense of the hotel! I am also writing [[in#support]] support of your “green hotel” plan. I have a question [[in#relation]] relation to the beach: is it far? Please keep [[in#touch]] touch with me by email. I hope to be [[in#contact]] contact with you soon. Yours faithfully, Anna Petrova" } ] }
+];
