@@ -1,0 +1,102 @@
+// TITLE: Illness, Disease or Infection?
+// EYEBROW: Use of English B2 · Unit 12 · Words Easily Confused E–G
+// SUB: Sixteen words: illness, disease, infection, sickness, weakness, accident, incident; cure, heal, treat, recover, overcome; sensible, sensitive, sensational, emotional. Five drills.
+// BOARD: Your words
+const META = { ls: "uoe-b2-u12-confeg" };
+const P = [
+  {"id": "illness", "phrase": "illness", "ru": "болезнь (состояние)", "en": "the state of being ill"},
+  {"id": "disease", "phrase": "disease", "ru": "заболевание (конкретное)", "en": "a particular illness with a name"},
+  {"id": "infection", "phrase": "infection", "ru": "инфекция", "en": "illness caused by bacteria or a virus"},
+  {"id": "sickness", "phrase": "sickness (altitude / travel sickness)", "ru": "тошнота, болезнь (горная, морская)", "en": "feeling sick; a type of illness"},
+  {"id": "weakness", "phrase": "weakness", "ru": "слабость", "en": "lack of strength"},
+  {"id": "accident", "phrase": "accident", "ru": "несчастный случай, авария", "en": "something bad that happens by chance"},
+  {"id": "incident", "phrase": "incident", "ru": "инцидент, происшествие", "en": "an event, often unpleasant or violent"},
+  {"id": "cure", "phrase": "cure", "ru": "вылечить (болезнь)", "en": "make an illness go away completely"},
+  {"id": "heal", "phrase": "heal", "ru": "заживать", "en": "(of a wound) become healthy again"},
+  {"id": "treat", "phrase": "treat", "ru": "лечить (давать лечение)", "en": "give medical care"},
+  {"id": "recover", "phrase": "recover (from)", "ru": "выздороветь", "en": "become healthy again"},
+  {"id": "overcome", "phrase": "overcome", "ru": "преодолеть", "en": "succeed in dealing with a problem or feeling"},
+  {"id": "sensible", "phrase": "sensible", "ru": "разумный", "en": "practical and reasonable"},
+  {"id": "sensitive", "phrase": "sensitive", "ru": "чувствительный, ранимый", "en": "easily upset; reacting quickly"},
+  {"id": "sensational", "phrase": "sensational", "ru": "потрясающий", "en": "very exciting or very good"},
+  {"id": "emotional", "phrase": "emotional", "ru": "эмоциональный", "en": "connected with feelings"}
+];
+const DRILLS = [
+  { type: "meaning", title: "What does it mean?", short: "Meaning", instr: "Read the meaning and tap the word or phrase." },
+  { type: "gaps", title: "Choose the word", short: "Choose", instr: "Tap the word that fits.",
+    items: [
+      { id: "illness", t: "Children catch many {{*illnesses|diseases|accidents}} at school." },
+      { id: "disease", t: "Penicillin fights many infectious {{*diseases|sicknesses|weaknesses}}." },
+      { id: "infection", t: "Clean the wound or you'll get an {{*infection|illness|accident}}." },
+      { id: "sickness", t: "Many skiers suffer from altitude {{*sickness|disease|infection}}." },
+      { id: "weakness", t: "I have a general feeling of {{*weakness|sickness|incident}}." },
+      { id: "accident", t: "He had an {{*accident|incident|illness}} at work and broke his arm." },
+      { id: "incident", t: "A serious {{*incident|accident|disease}} at the border worried the government." },
+      { id: "cure", t: "There's no medicine that can {{*cure|heal|recover}} the common cold." },
+      { id: "heal", t: "The cut will {{*heal|cure|treat}} in a few days." },
+      { id: "treat", t: "She was {{*treated|recovered|healed}} for her injuries in hospital." },
+      { id: "recover", t: "She {{*recovered|cured|healed}} from the flu after a week." },
+      { id: "overcome", t: "It took me months to {{*overcome|recover|cure}} my fear of flying." },
+      { id: "sensible", t: "Buying a cheaper car was a {{*sensible|sensitive|sensational}} decision." },
+      { id: "sensitive", t: "Joel is very {{*sensitive|sensible|sensational}} and cries easily." },
+      { id: "sensational", t: "You look {{*sensational|sensible|emotional}} in that dress!" },
+      { id: "emotional", t: "The refugees needed {{*emotional|sensitive|sensational}} support." }
+    ] },
+  { type: "gaps", title: "Write the word", short: "Write it", instr: "Write the correct form of a word from the cards.",
+    items: [
+      { id: "illness", t: "He missed a week because of [[illness]]." },
+      { id: "disease", t: "Heart [[disease]] is common." },
+      { id: "infection", t: "He has an ear [[infection]]." },
+      { id: "sickness", t: "She gets travel [[sickness]] in cars." },
+      { id: "weakness", t: "Chocolate is my [[weakness]]." },
+      { id: "accident", t: "There was a car [[accident]] on the motorway." },
+      { id: "incident", t: "Police are investigating the [[incident]]." },
+      { id: "cure", t: "Doctors hope to [[cure]] this disease soon." },
+      { id: "heal", t: "The wound [[healed]] quickly." },
+      { id: "treat", t: "The doctor [[treated]] my cough." },
+      { id: "recover", t: "Has he [[recovered]] from the operation?" },
+      { id: "overcome", t: "She [[overcame]] many difficulties." },
+      { id: "sensible", t: "Be [[sensible]] and wear a helmet." },
+      { id: "sensitive", t: "My teeth are [[sensitive]] to cold." },
+      { id: "sensational", t: "The laser show was [[sensational]]." },
+      { id: "emotional", t: "It was a very [[emotional]] goodbye." }
+    ] },
+  { type: "tf", title: "Right or wrong?", short: "Right or wrong", instr: "Is the word used correctly?",
+    items: [
+      {"id": "illness", "t": "She's recovering from a long illness.", "ok": true},
+      {"id": "disease", "t": "Malaria is a dangerous disease.", "ok": true},
+      {"id": "infection", "t": "Wash your hands to avoid infection.", "ok": true},
+      {"id": "sickness", "t": "I get seasickness on boats.", "ok": true},
+      {"id": "weakness", "t": "After the flu I felt weakness.", "ok": true},
+      {"id": "accident", "t": "I broke it by accident.", "ok": true},
+      {"id": "incident", "t": "There was a small incident at the match.", "ok": true},
+      {"id": "cure", "t": "The doctors cured him completely.", "ok": true},
+      {"id": "heal", "t": "My wound recovered quickly.", "ok": false, "fix": "My wound healed quickly."},
+      {"id": "treat", "t": "He was treated for burns.", "ok": true},
+      {"id": "recover", "t": "I cured from my cold.", "ok": false, "fix": "I recovered from my cold."},
+      {"id": "overcome", "t": "He overcame his shyness.", "ok": true},
+      {"id": "sensible", "t": "That's a sensitive idea – let's do it.", "ok": false, "fix": "That's a sensible idea."},
+      {"id": "sensitive", "t": "She has sensitive skin.", "ok": true},
+      {"id": "sensational", "t": "The concert was sensational!", "ok": true},
+      {"id": "emotional", "t": "She got emotional at the wedding.", "ok": true}
+    ] },
+  { type: "translate", title: "Say it in English", short: "Translate", instr: "Say it aloud, then type it. The check looks for the key words.",
+    items: [
+      {"id": "illness", "ru": "После болезни он слабый.", "en": "He's weak after his illness.", "key": "illness"},
+      {"id": "disease", "ru": "Это редкое заболевание.", "en": "It's a rare disease.", "key": "disease"},
+      {"id": "infection", "ru": "У него инфекция.", "en": "He has an infection.", "key": "infection"},
+      {"id": "sickness", "ru": "У меня морская болезнь.", "en": "I have seasickness.", "key": "seasickness"},
+      {"id": "weakness", "ru": "Я чувствую слабость.", "en": "I feel weakness.", "key": "weakness"},
+      {"id": "accident", "ru": "Он попал в аварию.", "en": "He had an accident.", "key": "accident"},
+      {"id": "incident", "ru": "Произошёл инцидент.", "en": "There was an incident.", "key": "incident"},
+      {"id": "cure", "ru": "Это нельзя вылечить.", "en": "It can't be cured.", "key": "cured"},
+      {"id": "heal", "ru": "Рана заживёт.", "en": "The wound will heal.", "key": "heal"},
+      {"id": "treat", "ru": "Его лечили в больнице.", "en": "He was treated in hospital.", "key": "treated"},
+      {"id": "recover", "ru": "Я выздоровел.", "en": "I've recovered.", "key": "recovered"},
+      {"id": "overcome", "ru": "Она преодолела страх.", "en": "She overcame her fear.", "key": "overcame"},
+      {"id": "sensible", "ru": "Это разумное решение.", "en": "It's a sensible decision.", "key": "sensible"},
+      {"id": "sensitive", "ru": "Он очень ранимый.", "en": "He's very sensitive.", "key": "sensitive"},
+      {"id": "sensational", "ru": "Шоу было потрясающим.", "en": "The show was sensational.", "key": "sensational"},
+      {"id": "emotional", "ru": "Это был эмоциональный момент.", "en": "It was an emotional moment.", "key": "emotional"}
+    ] }
+];
